@@ -1,0 +1,11 @@
+/* Macht die App offline nutzbar. Die Liste schreibt build.js, jede Datei liegt mit Prüfsumme im Speicher */
+const DATEI={"index.html":"549dbd8a","style.css":"bedd03a6","manifest.webmanifest":"f61e631b","icon-192.png":"fed048a9","apple-touch-icon.png":"5706603f","content.js":"6c4e2f1d","engine.js":"0c4c45c7","match.js":"268c737a","drills.js":"46d1721f","season.js":"a1b2ff39","app.js":"88683355","pwa.js":"2422bbe6","lib/three.min.js":"9274bbce","schrift/schrift.css":"1d19cb55","schrift/figtree-latin-400-normal.woff2":"29b016c4","schrift/figtree-latin-600-normal.woff2":"9a129c7d","schrift/figtree-latin-800-normal.woff2":"fe4abaa0","schrift/saira-condensed-latin-700-normal.woff2":"3480355c","schrift/saira-condensed-latin-800-normal.woff2":"17c3c4d1"};
+const LAGER='u11-dachauer-land',wurzel=new URL('./',self.location).href,key=f=>wurzel+f+'?v='+DATEI[f];
+const hole=async f=>{const c=await caches.open(LAGER),da=await c.match(key(f));if(da)return da;const r=await fetch(key(f),{cache:'no-cache'});if(r.status===200)await c.put(key(f),r.clone());return r};
+self.addEventListener('install',e=>e.waitUntil(Promise.all(Object.keys(DATEI).map(async f=>{if(!(await hole(f)).ok)throw Error(f)}))));
+/* Räumt nur im eigenen Lager auf: Alle Apps dieser Adresse teilen sich den Browser-Speicher */
+self.addEventListener('activate',e=>e.waitUntil((async()=>{const c=await caches.open(LAGER),gut=new Set([...Object.keys(DATEI).map(key),wurzel+'aufgabe.json']);for(const r of await c.keys())if(!gut.has(r.url))await c.delete(r);await self.clients.claim()})()));
+/* Die Wochenaufgabe kommt immer frisch aus dem Netz, offline die letzte bekannte */
+const frisch=async()=>{const c=await caches.open(LAGER),k=wurzel+'aufgabe.json';try{const r=await fetch(k,{cache:'no-cache'});if(r.ok)await c.put(k,r.clone());return r}catch(x){return await c.match(k)||Response.error()}};
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||!u.href.startsWith(wurzel))return;const f=decodeURI(u.origin+u.pathname).slice(wurzel.length)||'index.html';if(f=='aufgabe.json')e.respondWith(frisch());else if(DATEI[f])e.respondWith(hole(f))});
+self.addEventListener('message',e=>{if(e.data=='neu')self.skipWaiting()});

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>U11 Dachauer Land</title>
+<meta name="description" content="3D-Fußballspiel und Trainer-App für die U11, auch offline.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06251b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="U11 Fußball">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="schrift/schrift.css">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>U11 Dachauer Land</h1>
+<nav aria-label="Bereiche">
+<a href="#spielen"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 3-1.5 4.7h-5L8 10.500z"/></svg>Spielen</a>
+<a href="#weg"><svg viewBox="0 0 24 24"><path d="M12 3l7.500 2.500v7c0 5-3.500 7.500-7.500 9-4-1.500-7.500-4-7.500-9v-7zM8.500 12l2.500 2.500 4.500-5"/></svg>Mein Weg</a>
+<a href="#situationen"><svg viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.500 10.900V17h7v-3.100A6 6 0 0 0 12 3zM9.500 20.500h5"/></svg>Quiz</a>
+<a href="#taktik"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 12h16M9 3v3h6V3"/></svg>Taktik</a>
+<a href="#training"><svg viewBox="0 0 24 24"><path d="M12 4L5.500 20h13zM8 14h8"/></svg>Training</a>
+<a href="#team"><svg viewBox="0 0 24 24"><circle cx="8.500" cy="8" r="3.500"/><circle cx="17" cy="9.500" r="2.500"/><path d="M2.500 20c0-4 2.500-6 6-6s6 2 6 6M16 14.500c3 0 5.500 1.500 5.500 5"/></svg>Team</a></nav></header>
+<main>
+<section id="v-spielen" hidden>
+ <div id="stage"><div id="wait">Platz wird aufgebaut …</div>
+  <div class="hud" id="hud" hidden>
+   <div class="bug"><i id="c1"></i><b id="tn"></b><strong id="sc">0:0</strong><b id="gn">Gäste</b><i id="c2"></i><span id="clock"></span></div>
+   <div class="tools"><button id="bsnd" aria-label="Ton an oder aus"></button><button id="bfs" aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="bpause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+   <div class="role" id="role"></div>
+   <canvas id="radar" width="140" height="220" aria-hidden="true"></canvas>
+   <div class="stam" aria-hidden="true"><i id="stam"></i></div>
+   <div class="joy" id="joy"><i></i></div><div class="jh" id="jh">Hier ziehen</div>
+   <div class="pad"><button id="bspr">Sprint</button><button id="bpass">Pass</button><button id="bshot"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" pathLength="100" id="pow"/></svg><span>Schuss</span></button></div>
+  </div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="menu"></div>
+ </div>
+</section>
+
+<section id="v-weg" hidden>
+ <div class="wtop"><div class="in" id="wtop"></div></div>
+ <div class="pg">
+ <div class="card" id="wprof" hidden><b>Wer spielt?</b><div class="chips" id="wplist"></div><div class="row"><label>Spitzname <input id="wnick" maxlength="14" autocomplete="off"></label><label>Nummer <input id="wno" type="number" min="1" max="99" inputmode="numeric"></label><button id="wdelp">Profil löschen</button></div><p class="note">Bleibt nur auf diesem Gerät. Bitte Spitznamen statt voller Namen nehmen.</p></div>
+ <div class="wk" id="wweek" hidden></div>
+ <div id="wrole"></div>
+ <h2 id="whead"></h2><div class="card" id="wcard" hidden></div><ol id="wsteps"></ol>
+ <div class="rules"><h2>Pokale</h2><div id="wcups"></div><button class="go" id="wsea"></button></div>
+ </div>
+</section>
+
+<section id="v-taktik" class="pg" hidden><div class="two">
+ <div><div class="board"><svg id="sy" viewBox="-2 -4 39 61" role="img" aria-label="Taktiktafel"></svg></div>
+  <div class="bar2 seg" id="tool"></div>
+  <div class="row"><button id="tund">Schritt zurück</button><button id="tclr">Zeichnung löschen</button><button id="topp" aria-pressed="false">Gegner zeigen</button></div></div>
+ <div class="col"><div class="hd"><h2>Taktiktafel</h2><button class="kb">Groß für die Kabine</button></div><div class="seg" id="fsel"></div><div class="seg" id="psel"></div><p id="ptext"></p>
+  <div class="card" id="rc" aria-live="polite"></div><div class="plain" id="fc"></div>
+  <div class="plain"><h3>Eigene Szenen</h3><p>Spieler verschieben, Lauf- und Passwege einzeichnen, speichern und in der Kabine zeigen.</p><div class="row"><input id="bname" maxlength="40" placeholder="Name der Szene" aria-label="Name der Szene"><button class="go" id="bsave">Speichern</button></div><div id="blist" class="chips"></div><p class="note" id="bnote"></p></div></div></div>
+ <div class="rules"><h2>Regeln, die eure Taktik verändern</h2><div class="pair">
+  <p><b>Kein Abseits.</b> Der Stürmer darf ganz vorne stehen und so das Feld lang machen. Die Abwehr muss immer wissen, wer hinter ihr steht.</p>
+  <p><b>Kein Einwurf.</b> Der Ball wird vom Boden ins Spiel gebracht. Schnell sein lohnt sich.</p>
+  <p><b>Tore nur aus der gegnerischen Hälfte.</b> Erst nach vorne spielen, dann schießen.</p>
+  <p><b>4 × 15 Minuten, Wechsel in den Viertelpausen.</b> Alle spielen gleich viel. Der Spieltagsplaner unter „Team“ rechnet das aus.</p></div>
+  <p class="note">Fußball 7 nach dem BFV-Minifußball. Kreise können abweichen, bitte vor der Saison mit der Kreis-Spielleitung abgleichen: <a href="https://www.bfv.de/bildung-und-foerderung/talente-und-auswahlteams/minifussball-bayern-alle-infos">Infos beim BFV</a>.</p></div>
+</section>
+
+<section id="v-situationen" class="pg" hidden><div class="two">
+ <div class="board"><svg id="si" viewBox="-2 -4 39 61" role="img" aria-label="Spielsituation"></svg></div>
+ <div class="col"><div class="hd"><h2>Was machst du?</h2><button class="kb">Groß für die Kabine</button></div><div class="seg" id="slv"></div><div class="seg" id="srl"></div><div class="prog"><i id="sbar"></i></div><p class="note" id="sin"></p>
+  <div class="card"><h3 id="siq"></h3><p id="sit"></p><div class="opt" id="sio"></div><div id="siw" aria-live="polite"></div><div class="row"><button id="sib">Zurück</button><button id="sinx" class="go">Nächste Situation</button></div></div></div>
+</div></section>
+
+<section id="v-training" class="pg" hidden>
+ <div id="tm" hidden><div><span id="tmn"></span><strong id="tmt"></strong></div><div class="prog"><i id="tmb"></i></div><div class="row"><button id="tmp" class="go">Pause</button><button id="tms">Nächster Block</button><button id="tmx">Beenden</button></div></div>
+ <div class="two eq"><div><div id="drill"></div><div class="row"><button id="trp">Anhalten</button><button id="trc2">Von oben</button><button class="kb">Groß für die Kabine</button><span class="note">Blaues Team hat die Aufgabe.</span></div></div>
+ <div class="card" id="trc"></div></div>
+ <div class="seg" id="tfl"></div><div class="list" id="trl"></div>
+ <div class="rules"><h2>Trainingsplaner</h2><p>Angaben wählen, den Rest erledigt der Planer: Übungen, Gruppen, Zeiten und Material.</p>
+ <div class="row"><button id="pnm" aria-label="Weniger Kinder">−</button><b id="pnn"></b><button id="pnp" aria-label="Mehr Kinder">+</button></div><div class="seg" id="pmin"></div><div class="seg" id="pfoc"></div><button class="go" id="pmk">Einheit erstellen</button></div>
+ <div class="rules"><h2>Trainingseinheiten</h2><div class="seg" id="usel"></div><p id="utext"></p><ol id="uplan"></ol><div class="row"><button class="go" id="ustart">Mit Timer auf dem Platz</button><button id="uplay">Am Bildschirm durchspielen</button></div>
+ <div id="uextra" hidden><p id="ustuff"></p><div class="row"><button id="ucopy">Plan kopieren</button><button id="usave">Zum Drucken speichern</button></div><p class="note" id="unote" aria-live="polite"></p></div>
+ <p class="note">Kleine Gruppen, zwei Felder parallel: Niemand soll länger als eine halbe Minute anstehen.</p></div>
+ <div class="rules"><h2>Aufgabe der Woche</h2><p>Such eine Übung und ein Ziel aus. Die Kinder sehen die Aufgabe im Spielmenü und unter „Mein Weg“.</p><div class="row"><select id="wsel" aria-label="Übung"></select><div class="seg" id="wst"></div><button class="go" id="wset">Aufgabe stellen</button><button id="wdel">Aufgabe entfernen</button></div><p id="wnow"></p><p class="note" id="wnote" aria-live="polite"></p></div>
+</section>
+
+<section id="v-team" class="pg" hidden>
+ <h2>Spieltagsplaner</h2><p>Tippe an, wer da ist. Der Plan verteilt die Spielzeit gleich und wechselt die Positionen durch.</p>
+ <div class="row"><input id="kin" maxlength="8" placeholder="Nr. oder Kürzel" aria-label="Nummer oder Kürzel"><button id="kadd">Hinzufügen</button><label>Torwart <select id="kgk"></select></label><label>System <select id="kf"></select></label><button class="go" id="kmix">Neu verteilen</button></div>
+ <div id="squad" class="chips"></div><p class="note" id="knote"></p>
+ <div id="plan"></div>
+ <div class="two eq"><div><h3>Spielzeit</h3><div id="ptime" class="bars"></div></div><div><h3>Weitergeben</h3><pre id="ptxt"></pre><button id="pcopy">Plan kopieren</button></div></div>
+ <div class="rules"><h2>Teamstand diese Woche</h2><div class="goal"><strong id="gpt"></strong><div><div class="prog"><i id="gbar"></i></div><p id="gtx"></p><div class="row"><span>Wochenziel</span><button id="gm" aria-label="Ziel senken">−10</button><button id="gp" aria-label="Ziel erhöhen">+10</button></div></div></div>
+ <div class="two eq"><div><h3>So stark ist euer Team im Spiel</h3><div class="bars" id="sk"></div></div><div><h3>Letzte Trainings</h3><div id="glog"></div></div></div><h3>Saison der Kinder</h3><p>Mit Tabelle wie bei den Großen oder ohne: Dann sammelt jedes Kind in jedem Spiel drei Teamziele.</p><div class="seg" id="gtab"></div><p class="note" id="gtabn" aria-live="polite"></p><p class="note" id="gnote"></p></div>
+</section>
+</main>
+<button id="kabx" hidden>Schließen</button>
+<script src="lib/three.min.js"></script>
+<script src="content.js"></script><script src="engine.js"></script><script src="match.js"></script><script src="drills.js"></script><script src="season.js"></script><script src="app.js"></script><script src="pwa.js"></script>
+</body></html>
