@@ -20,12 +20,27 @@ const sNew=lvl=>({lvl,day:0,res:[]});
 const sPlay=(s,me,op,r=Math.random)=>{s.res.push(FIX[s.day].map(([x,y])=>x==0?[0,y,me,op]:y==0?[x,0,op,me]:[x,y,sGoals(1.9*CLUB[x-1].st/CLUB[y-1].st+.2,r),sGoals(1.9*CLUB[y-1].st/CLUB[x-1].st,r)]));s.day++};
 const sTab=s=>{const T=Array.from({length:6},(_,i)=>({i,sp:0,g:0,k:0,p:0}));for(const d of s.res)for(const[x,y,a,b]of d){const X=T[x],Y=T[y];X.sp++;Y.sp++;X.g+=a;X.k+=b;Y.g+=b;Y.k+=a;if(a>b)X.p+=3;else if(b>a)Y.p+=3;else{X.p++;Y.p++}}return T.sort((a,b)=>b.p-a.p||(b.g-b.k)-(a.g-a.k)||b.g-a.g||a.i-b.i)};
 
+/* Hallenturnier: 8 Teams, Gruppe A mit dem eigenen Team 0, dann Halbfinale und Platzierungen */
+const TCLUB=[...CLUB.map((c,i)=>({n:c.n,k:c.k,st:c.st,sty:i})),{n:'SV Bandenblitz',k:2,st:1.15,sty:1},{n:'VfB Hallenkicker',k:4,st:1.05,sty:4}];
+const TFIX=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]];
+const tNew=(lvl,r=Math.random)=>({lvl,day:0,o:[0,1,2,3,4,5,6].map(i=>[r(),i]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]),res:[],ko:[],pl:0});
+const tClub=(t,i)=>TCLUB[t.o[i-1]],tSim=(t,x,y,r)=>[x,y,sGoals(1.9*tClub(t,x).st/tClub(t,y).st,r),sGoals(1.9*tClub(t,y).st/tClub(t,x).st,r)];
+/* g 0: Teams 0 bis 3, g 1: Teams 4 bis 7 */
+const tTab=(t,g)=>{const T=[0,1,2,3].map(i=>({i:i+g*4,g:0,k:0,p:0}));for(const[x,y,a,b]of t.res){if(x>>2!=g)continue;const X=T[x&3],Y=T[y&3];X.g+=a;X.k+=b;Y.g+=b;Y.k+=a;a>b?X.p+=3:b>a?Y.p+=3:(X.p++,Y.p++)}return T.sort((a,b)=>b.p-a.p||(b.g-b.k)-(a.g-a.k)||b.g-a.g||a.i-b.i)};
+const tNext=t=>{if(t.pl)return null;if(t.day<3)return{op:TFIX[t.day][0][1],n:`Gruppenspiel ${t.day+1} von 3`};const me=tTab(t,0).findIndex(x=>!x.i),B=tTab(t,1);if(t.day==3)return me<2?{op:B[1-me].i,n:'Halbfinale',ko:1}:{op:B[me].i,n:`Spiel um Platz ${me==2?5:7}`,ko:1};return{op:t.ko[1],n:t.ko[0]?'Finale':'Spiel um Platz 3',ko:1}};
+/* Ergebnis eintragen. pen: 1 Elfmeterschießen gewonnen, -1 verloren */
+const tPlay=(t,a,b,pen=0,r=Math.random)=>{const N=tNext(t),win=a>b||a==b&&pen>0;if(t.day<3){t.res.push([0,N.op,a,b]);const[x,y]=TFIX[t.day][1];t.res.push(tSim(t,x,y,r));for(const[p,q]of TFIX[t.day])t.res.push(tSim(t,p+4,q+4,r))}else if(t.day==3){const me=tTab(t,0).findIndex(x=>!x.i);if(me>1)t.pl=(me==2?5:7)+(win?0:1);else{const A=tTab(t,0),B=tTab(t,1),x=A[1-me].i,y=B[me].i,g=tSim(t,x,y,r),xw=g[2]>g[3]||g[2]==g[3]&&r()<.5;t.ko=[win?1:0,win==xw?x:y]}}else t.pl=(t.ko[0]?1:3)+(win?0:1);t.day++};
+
+/* Fremden Turnierstand nur übernehmen, wenn er vollständig zum Spielplan passt */
+const tClean=t=>{const N=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;if(!t||typeof t!='object'||!N(t.lvl,0,3)||!N(t.day,0,5)||!N(t.pl,0,8)||![t.o,t.res,t.ko].every(Array.isArray)||t.o.length!=7||!t.o.every(v=>N(v,0,6))||new Set(t.o).size!=7||t.res.length!=Math.min(3,t.day)*4)return null;
+const X=TFIX.flatMap(([a,b])=>[a,b,a.map(v=>v+4),b.map(v=>v+4)]);if(!t.res.every((r,i)=>Array.isArray(r)&&r.length==4&&r[0]==X[i][0]&&r[1]==X[i][1]&&N(r[2],0,99)&&N(r[3],0,99)))return null;if(t.ko.length?t.day<4||t.ko.length!=2||!N(t.ko[0],0,1)||!N(t.ko[1],1,7):t.day==4&&!t.pl||t.day==5)return null;if(t.pl?t.day<4:t.day>4)return null;return{lvl:t.lvl,day:t.day,o:[...t.o],res:t.res.map(r=>[...r]),ko:[...t.ko],pl:t.pl}};
+
 /* Positionsweg: Übungen je Position, Quizfragen q, danach ein Match auf der Position */
 const WAY={TW:{d:['torwart','raus','aufbau'],q:4},AV:{d:['stellen','aufbau','jaeger'],q:4},IV:{d:['aufbau','jaeger','verlagern'],q:3},ZM:{d:['rondo','passtore','verlagern'],q:4},FL:{d:['eins','slalom','flanke'],q:4},ST:{d:['doppel','abschirm','strafstoss'],q:4}};
 const WSTAR=2,WPOS=.6;
 
 /* Trainingsplaner: g ideale Gruppengröße, min kleinste sinnvolle, h Hütchen, b Bälle, t Minitore je Feld */
-const GRP={tore:[8,3,14,8,0],rondo:[5,4,4,1,0],aufbau:[6,5,4,2,2],eins:[4,2,4,2,2],doppel:[7,4,4,6,0],zwei1:[7,4,4,5,0],stellen:[5,3,4,3,0],drei:[6,4,4,2,4],torwart:[4,3,2,6,2],slalom:[5,2,14,5,0],abschirm:[2,2,4,1,0],passtore:[3,3,10,1,0],verlagern:[7,6,6,2,0],flanke:[8,5,3,6,0],strafstoss:[5,3,1,5,0],konter:[6,4,4,2,2],jaeger:[5,4,4,1,0],raus:[4,3,2,5,0]};
+const GRP={tore:[8,3,14,8,0],rondo:[5,4,4,1,0],aufbau:[6,5,4,2,2],eins:[4,2,4,2,2],doppel:[7,4,4,6,0],zwei1:[7,4,4,5,0],stellen:[5,3,4,3,0],drei:[6,4,4,2,4],torwart:[4,3,2,6,2],slalom:[5,2,14,5,0],abschirm:[2,2,4,1,0],passtore:[3,3,10,1,0],verlagern:[7,6,6,2,0],flanke:[8,5,3,6,0],strafstoss:[5,3,1,5,0],konter:[6,4,4,2,2],jaeger:[5,4,4,1,0],raus:[4,3,2,5,0],hochpass:[6,4,4,2,0],kopfball:[7,4,2,4,0],ecke:[8,6,0,4,0],freistoss:[5,4,2,4,0]};
 const split=(n,k)=>{const[g,min]=GRP[k],f=Math.max(1,Math.min(Math.round(n/g),Math.floor(n/min)));const a=Array.from({length:f},(_,i)=>Math.floor(n/f)+(i<n%f?1:0));return a};
 const finale=n=>n>=14?'7 gegen 7':n>=12?'6 gegen 6':n>=10?'5 gegen 5':n>=8?'4 gegen 4':n>=6?'3 gegen 3':n>=4?'2 gegen 2':'1 gegen 1';
 /* Baut eine Einheit [Titel, Text, Blöcke]. foc: Schwerpunkt oder 'mix' */

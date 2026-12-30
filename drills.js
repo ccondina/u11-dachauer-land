@@ -19,29 +19,34 @@ flanke:{z:'Zieh über den Flügel nach vorne und leg in die Mitte zurück. Nur T
 strafstoss:{z:'Der Torwart bewegt sich. Ziel mit dem Joystick auf eine Ecke und schieß im richtigen Moment.',tip:'Kurz halten ist flach und genau, lang halten ist fest und riskant.',box:[1,0,34,27],b:[[6,17.5,9.2,'ST']],r:[[0,17.5,1.4,'TW']],rn:[1,1,1],big:1,cn:[],st:[5,9,13]},
 konter:{z:'Erobere den Ball. Danach hast du acht Sekunden für ein Tor auf eines der Minitore.',tip:'Nach dem Ballgewinn sofort den freien Flügel suchen.',box:[1,1,34,27],b:[[4,17.5,19,'ZM'],[3,8,20,'FL'],[5,27,20,'FL']],r:[[6,17.5,11,'ST'],[1,12,7,'AV'],[2,23,7,'AV']],rn:[2,3,3],g:[[10,2,1],[25,2,1]],start:6,st:[2,4,6]},
 jaeger:{z:'Vier Gegner passen sich den Ball zu. Fang ihn so oft wie möglich ab.',tip:'Stell dich in den Passweg, statt nur dem Ball hinterherzulaufen.',box:[8,3,27,24],b:[[4,17.5,13.5,'ZM']],r:[[4,17.5,5,'ZM'],[5,25,13.5,'FL'],[6,17.5,22,'ST'],[3,10,13.5,'FL']],rn:[4,4,4],lock:4,start:4,st:[3,6,10]},
-raus:{z:'Ein Gegner läuft allein auf dich zu. Komm heraus und hol dir den Ball. Auf „Schwer“ sind es zwei.',tip:'Mit Sprint raus, vor dem Gegner Sprint loslassen und erst hechten, wenn seine Finte vorbei ist.',box:[5,28,30,55],b:[[0,17.5,53.4,'TW']],r:[[6,17.5,34,'ST'],[4,24,33,'ZM']],rn:[1,1,2],lock:0,start:6,cn:[[8,42],[27,42]],st:[4,8,12]}};
+raus:{z:'Ein Gegner läuft allein auf dich zu. Komm heraus und hol dir den Ball. Auf „Schwer“ sind es zwei.',tip:'Mit Sprint raus, vor dem Gegner Sprint loslassen und erst hechten, wenn seine Finte vorbei ist.',box:[5,28,30,55],b:[[0,17.5,53.4,'TW']],r:[[6,17.5,34,'ST'],[4,24,33,'ZM']],rn:[1,1,2],lock:0,start:6,cn:[[8,42],[27,42]],st:[4,8,12]},
+hochpass:{z:'Spiel den Ball hoch über die rote Kette zu einem Mitspieler dahinter. Flache Pässe zählen nicht.',tip:'Halte „Pass“ gedrückt, dann fliegt der Ball hoch.',box:[1,1,34,27],hi:1,b:[[4,17.5,23,'ZM'],[3,8,8,'FL'],[5,27,8,'FL']],r:[[1,12,15.5,'AV'],[2,23,15.5,'AV'],[4,17.5,10,'ZM']],rn:[2,2,3],cn:[[1.5,13],[11,13],[24,13],[33.5,13]],st:[8,15,22]},
+kopfball:{z:'Flanke vom Flügel vors Tor und köpf den Ball hinein. Ein Kopfballtor zählt doppelt.',tip:'„Pass“ halten für die Flanke. Drück „Kopfball“, solange der Ball fliegt.',box:[1,0,34,27],hi:1,big:1,mir:1,b:[[5,29,10,'FL'],[6,18.5,14,'ST'],[3,11,14,'FL']],r:[[0,17.5,2.2,'TW'],[1,17,7,'AV'],[2,13,8.5,'AV']],rn:[1,2,3],cn:[],st:[3,6,10]},
+ecke:{z:'Bring die Ecke hoch vors Tor oder spiel sie kurz. Jedes Tor zählt.',tip:'„Kurz“ geht flach zum nächsten Mitspieler, „Flanke“ hoch vors Tor. Dann „Kopfball“ drücken.',box:[-1,0,36,27],hi:1,big:1,mir:1,fz:1,b:[[5,34.5,.6,'FL'],[6,18.5,6.5,'ST'],[3,13,8.5,'FL'],[4,28.5,7,'ZM']],r:[[0,17.5,1.6,'TW'],[1,18,5,'AV'],[2,14,7,'AV'],[4,25.5,8,'ZM']],rn:[2,3,4],cn:[],st:[2,4,6]},
+freistoss:{z:'Triff mit dem Freistoß über die Mauer oder an ihr vorbei.',tip:'Lass „Schuss“ bei gut halber Kraft los, dann fliegt der Ball über die Mauer. Der Joystick zielt in eine Ecke.',box:[1,0,34,30],big:1,fz:1,lock:6,b:[[6,17.5,16,'ST']],r:[[0,17.5,2,'TW'],[1,16,10,'AV'],[2,17,10,'AV'],[4,18,10,'ZM']],rn:[3,3,4],cn:[],st:[3,5,8]}};
 class Practice extends Match{
 constructor(k,lvl,skill,on){super({form:'2-3-1',lvl,lock:PR[k].lock??null,skill,on,prac:k,d:PR[k],eB:{stellen:.24,raus:.22,jaeger:.7,konter:.8}[k]||1,eR:{abschirm:.95,slalom:.5,passtore:.7,flanke:.7,konter:.6,eins:.45,drei:.5,zwei1:.8,tore:.6}[k]||1})}
 kick(){const d=this.d;this.t=PT;this.pts=0;this.nx=0;this.ser=0;this.n=0;this.last=-1;for(const p of this.P){p.off=true;p.h=[p.i?'ZM':'TW',17.5,27.5]}
 for(const[i,x,y,h]of d.b)Object.assign(this.P[i],{off:false,h:[h,x,y],hx:x,hy:y});d.r.slice(0,d.rn[this.lvl]).forEach(([i,x,y,h])=>Object.assign(this.P[7+i],{off:false,h:[h,x,y],hx:x,hy:y}));this.reset()}
 /* Alle zurück auf Anfang, Ball beim Startspieler */
-reset(){const d=this.d,k=this.prac;for(const p of this.P)if(!p.off){Object.assign(p,{x:p.hx,y:p.hy,px:p.hx,py:p.hy,vx:0,vy:0,cd:0,safe:0,tk:0,burst:0,think:.5,fx:0,fy:p.c=='b'?-1:1})}
+reset(){const d=this.d,k=this.prac;this.mr=d.mir&&this.n++%2;this.fk=k=='freistoss';this.ph=0;for(const p of this.P)if(!p.off){p.wl=0;const hx=this.mr?35-p.hx:p.hx;Object.assign(p,{x:hx,y:p.hy,px:hx,py:p.hy,vx:0,vy:0,cd:0,safe:0,tk:0,burst:0,think:.5,fx:0,fy:p.c=='b'?-1:1})}
 this.wing=0;this.won=0;this.hold=0;this.side=0;this.nx=k=='slalom'?0:this.nx;
 this.dp=0;this.saved=0;this.zone=null;this.charge=0;this.stop=0;const f=k=='torwart'?this.P[7+[3,5][this.n++%2]]:k=='stellen'?this.P[7+5]:d.start!=null?this.P[7+d.start]:this.P[d.b[0][0]];if(k=='stellen'){f.x=f.px=f.hx+(rnd()-.5)*9;this.wx=rnd()<.5?12:23}
 if(k=='raus'){this.stam=1;f.x=f.px=17.5+(rnd()-.5)*14;f.y=f.py=33;this.wx=f.x;f.rd=f.ru=0;const m=this.P[7+4];if(!m.off){m.x=m.px=f.x<17.5?f.x+7:f.x-7;m.y=m.py=32}}if(k=='strafstoss')this.sw=rnd()*6;
-this.b.last=null;this.fl=null;super.give(f);f.safe=.9;Object.assign(this.b,{x:f.x,y:f.y,z:0,px:f.x,py:f.y,pz:0,vx:0,vy:0,vz:0});if(k=='torwart'){this.wait=.9+rnd()*.7;this.tx=17.5+(rnd()<.5?-1:1)*(.6+rnd()*[1.1,1.5,1.8][this.lvl]);}}
+if(k=='freistoss'){const x=f.x=f.px=17.5+(rnd()-.5)*13,y=f.y=f.py=14+rnd()*3.5,L=Math.hypot(17.5-x,y),ux=(17.5-x)/L,uy=-y/L,W=this.mates('r').filter(q=>q.h[0]!='TW');W.forEach((q,i)=>{const o=(i-(W.length-1)/2)*.85;q.wl=1;q.x=q.px=x+ux*5-uy*o;q.y=q.py=y+uy*5+ux*o})}
+this.b.last=null;this.fl=null;super.give(f);this.fz=d.fz?f:null;f.safe=d.fz?99:.9;Object.assign(this.b,{x:f.x,y:f.y,z:0,px:f.x,py:f.y,pz:0,vx:0,vy:0,vz:0});if(k=='torwart'){this.wait=.9+rnd()*.7;this.tx=17.5+(rnd()<.5?-1:1)*(.6+rnd()*[1.1,1.5,1.8][this.lvl]);}}
 end(t,pt,w=1){if(this.stop>0)return;if(pt){this.pts+=pt;this.on('pt',t)}else this.on('miss',t);this.stop=w;this.b.own=null}
-labels(m){return this.prac=='torwart'?[this.b.own==this.ctrl?'Abwurf':'–','Hechten']:this.prac=='raus'?['–','Hechten']:this.prac=='strafstoss'?['–',m?'Schuss':'–']:this.prac=='slalom'||this.prac=='abschirm'?['–','–']:this.lock==2||this.prac=='jaeger'?['–','Angreifen']:m?['Pass','Schuss']:this.prac=='doppel'?['Ball fordern','–']:['Wechseln','Angreifen']}
+labels(m){const f=this.fl;return this.prac=='ecke'&&this.fz&&this.b.own==this.fz?['Kurz','Flanke']:this.prac=='freistoss'?['–',m?'Schuss':'–']:!m&&this.d.big&&f&&f.hi&&f.c=='b'&&!f.hd?['–','Kopfball']:this.prac=='torwart'?[this.b.own==this.ctrl?'Abwurf':'–','Hechten']:this.prac=='raus'?['–','Hechten']:this.prac=='strafstoss'?['–',m?'Schuss':'–']:this.prac=='slalom'||this.prac=='abschirm'?['–','–']:this.lock==2||this.prac=='jaeger'?['–','Angreifen']:m?['Pass','Schuss']:this.prac=='doppel'?['Ball fordern','–']:['Wechseln','Angreifen']}
 give(p){const f=this.fl,k=this.prac;super.give(p);if(this.stop>0)return;
 if(p.c=='b'){if(k=='rondo'&&f&&f.from!=p&&f.c=='b'){this.pts++;this.ser++;if(this.ser%8==0){this.pts+=2;this.on('pt','Acht am Stück! +2')}else this.on('tick')}
 if(k=='doppel'&&p.i==6&&this.dp==1){this.dp=2;this.on('say','Jetzt schießen!')}if(k=='doppel'&&p.i==4)this.dp=1;
-if(k=='stellen')this.end('Ball erobert!',1);if(k=='jaeger')this.end('Abgefangen!',1,.6);if(k=='raus')p.y<52.6?this.end('Stark gehalten!',1):this.end('Gehalten! Punkte gibt es nur, wenn du herauskommst',0,1.4);if(k=='konter'&&!this.won){this.won=8;this.on('say','Jetzt schnell!')}
+if(k=='hochpass'&&f&&f.from!=p&&p.y<14.5)f.hi?this.end('Angekommen!',1,.6):this.end('Flach zählt nicht: Pass halten',0,.8);if(k=='stellen')this.end('Ball erobert!',1);if(k=='jaeger')this.end('Abgefangen!',1,.6);if(k=='raus')p.y<52.6?this.end('Stark gehalten!',1):this.end('Gehalten! Punkte gibt es nur, wenn du herauskommst',0,1.4);if(k=='konter'&&!this.won){this.won=8;this.on('say','Jetzt schnell!')}
 if(k=='passtore'&&f&&f.from!=p&&f.gate!=null){if(f.gate!=this.last){this.last=f.gate;this.pts++;this.on('pt','Durchs Tor! '+this.pts)}else this.on('say','Nimm ein anderes Tor')}
 if(k=='verlagern'&&this.side!==undefined){const s=p.x<9.5?-1:p.x>25.5?1:0;if(s&&this.side&&s!=this.side){this.pts++;this.on('pt','Seite gewechselt!')}if(s)this.side=s}if(k=='torwart'){this.pts++;this.saved=1;this.wait=2.4;this.on('pt','Gehalten!')}}
-else if(!['drei','stellen','torwart','jaeger','raus'].includes(k)){this.ser=0;this.end(p.h[0]=='TW'?'Der Torwart hält':'Ball verloren',0)}}
-btnPass(){if(this.stop>0)return;const o=this.b.own;if(this.prac=='torwart'){if(o==this.ctrl){const g=this.d.g[this.b.x>17.5?1:0],s=this.b;this.fire(o,g[0],g[1]-.5,24,null,0,3.4);this.fl.thr=1}return}if(this.lock==2||['jaeger','raus','strafstoss','slalom','abschirm'].includes(this.prac))return;super.btnPass()}
+else if(!['drei','stellen','torwart','jaeger','raus'].includes(k)){this.ser=0;this.end(p.h[0]=='TW'?'Der Torwart hält':k=='freistoss'?'Die Mauer war im Weg':'Ball verloren',0)}}
+btnPass(){if(this.stop>0)return;const o=this.b.own;if(this.prac=='torwart'){if(o==this.ctrl){const g=this.d.g[this.b.x>17.5?1:0],s=this.b;this.fire(o,g[0],g[1]-.5,24,null,0,3.4);this.fl.thr=1}return}if(this.lock==2||['jaeger','raus','strafstoss','slalom','abschirm','freistoss'].includes(this.prac))return;super.btnPass()}
 pass(p,m){if(this.prac=='flanke'&&p.c=='b')this.wing=(p.x>24.5||p.x<10.5)&&p.y<14?1:0;super.pass(p,m)}
-btnShotDown(){if(this.prac=='slalom'||this.prac=='abschirm')return;if(this.prac=='torwart'||this.prac=='raus')return this.hecht();super.btnShotDown()}
+btnShotDown(){if(this.prac=='slalom'||this.prac=='abschirm')return;if(this.prac=='torwart'||this.prac=='raus')return this.hecht();if(this.prac=='ecke'&&this.fz&&this.b.own==this.fz&&this.fz==this.ctrl)return this.stop>0?0:this.btnLob();super.btnShotDown()}
 hecht(){const p=this.ctrl;if(p.tk>0||this.b.own==p)return;const s=this.dir&&Math.abs(this.dir.x)>.2?Math.sign(this.dir.x):Math.sign((this.fl&&this.prac=='torwart'?this.tx:this.b.x+this.b.vx*.15)-p.x)||1;p.tk=1;p.dvg=.55;p.ok=D(p,this.b)<2&&Math.hypot(p.vx,p.vy)<4.9&&!(this.b.own&&this.b.own.rd>.12);p.burst=.3;p.bx=s;p.by=0;p.ev.push('dive'+s)}
 shoot(p,pw=.55,dir){const G=this.d.g;if(!G||this.prac=='torwart')return super.shoot(p,pw,dir);
 const up=p.c=='b'?1:0,t=G.filter(g=>g[2]==up).sort((a,b)=>{const f=g=>Math.hypot(g[0]-p.x,g[1]-p.y)-(dir?((g[0]-p.x)*dir.x+(g[1]-p.y)*dir.y)*.8:0);return f(a)-f(b)})[0],d=Math.hypot(t[0]-p.x,t[1]-p.y),e=d*(up?.055*(1-this.sk('schuss')*.11)+pw*pw*.05:.07);this.fire(p,t[0]+(rnd()+rnd()-1)*e*1.5,t[1]-(up?.3:-.3),14+pw*9,null,0,pw>.75?2.6:0);this.fl.shot=0}
@@ -55,6 +60,7 @@ for(const p of this.P){if(p.off)continue;p.cd-=dt;p.safe-=dt;p.tk-=dt;p.burst-=d
 if(p.burst>0){this.go(p,p.x+p.bx*4,p.y+p.by*4,8.6,dt,1);continue}
 if(k=='torwart'&&p==me){const s=this.l>.15&&this.b.own!=p?4.6+this.sk('tor')*.2:0;this.go(p,p.x+(this.in.x)*3,p.y+(this.in.y)*3,s||.5,dt,1);p.x=cl(p.x,14.2,20.8);p.y=cl(p.y,51.5,54.3);p.fx=0;p.fy=-1;p.lk=1;continue}
 if(k=='raus'&&p==me){this.go(p,p.x+this.in.x*3,p.y+this.in.y*3,(this.l>.15?(this.spr?6.3:4.3)+this.sk('tor')*.1:.4)*(p.tk>0&&p.dvg<=0?.4:1),dt,1);p.x=cl(p.x,7,28);p.y=cl(p.y,36,54.3);const n=D(p,b)||1;p.fx=(b.x-p.x)/n;p.fy=(b.y-p.y)/n;p.lk=1;continue}
+if(p==this.fz&&p==b.own){this.go(p,p.x,p.y,.5,dt);const g=this.dir||{x:17.5-p.x,y:-p.y-.1},n=Math.hypot(g.x,g.y);p.fx=g.x/n;p.fy=g.y/n;p.lk=0;continue}
 if(k=='strafstoss'&&p==me){this.go(p,p.x,p.y,.5,dt);p.fx=0;p.fy=-1;continue}
 if(p==me&&this.human(p,dt))continue;this.ai(p,dt);if(b.own!=o&&o){o=b.own;if(this.stop>0)return}}
 for(const p of this.P)if(!p.off&&p==me&&p!=b.own&&p.h[0]!='TW'){p.x=cl(p.x,d.box[0]-1,d.box[2]+1);p.y=cl(p.y,Math.max(.6,d.box[1]-1),Math.min(54.4,d.box[3]+1))}
@@ -62,7 +68,8 @@ if(k=='raus'){const q=me;this.eB=q.burst>0?(q.ok?.3:.05):Math.hypot(q.vx,q.vy)<4
 this.sep();if(b.own)this.carry(dt);else this.fly(dt);if(this.stop>0)return;this.rules(dt)}
 /* ---- Mitspieler und Gegner ---- */
 ai(p,dt){const b=this.b,o=b.own,f=this.fl,k=this.prac,B=this.d.box,blue=p.c=='b',rs=[4.1,4.9,5.6][this.lvl];
-if(f&&f.to==p){const s=Math.hypot(b.vx,b.vy)||1,t=Math.max(0,((p.x-b.x)*b.vx+(p.y-b.y)*b.vy)/s/s);return this.go(p,b.x+b.vx*t,b.y+b.vy*t,6.4,dt)}
+if(f&&f.to==p){const z=this.meet(p);return this.go(p,z.x,z.y,6.4,dt)}
+const std=k=='ecke'||k=='kopfball',HX=this.mr?35-p.hx:p.hx,fly=f&&f.hi&&!f.hd?f.at:null;if(p.wl)return this.go(p,p.x,p.y,1,dt);
 if(p.h[0]=='TW'){if(blue)return this.go(p,p.hx,p.hy,3,dt);if(k=='strafstoss'&&!f){this.sw+=dt*[1.7,2.3,3][this.lvl];return this.go(p,17.5+Math.sin(this.sw)*1.5,1.4,4,dt)}let x=17.5+(b.x-17.5)/(Math.hypot(b.x-17.5,b.y)||1)*2,y=2;if(f&&f.shot){x=cl(f.x,15,20);if(!f.dv&&b.y<8.5){f.dv=1;const dx=f.x-p.x;if(Math.abs(dx)>.75&&Math.abs(dx)<3.4){p.ev.push('dive'+(dx>0?1:-1));p.dash=.45}}}p.dash-=dt;return this.go(p,x,y,p.dash>0?5.6:[2.6,3.2,3.9][this.lvl],dt,p.dash>0)}
 const near=(c,q)=>this.mates(c).filter(m=>m.h[0]!='TW'&&m!=q).sort((x,y)=>D(x,p)-D(y,p))[0];
 if(p==o){/* Ballführer Rot, oder Wandspieler */
@@ -88,6 +95,11 @@ p.think-=dt;const n=near('b'),g=this.d.g.filter(g=>!g[2]).sort((a,c)=>Math.hypot
 if(k=='raus'){const q=o||p;return this.go(p,cl(q.x+(q.x<17.5?6.5:-6.5),9,26),cl(q.y-.6,30,50),rs*1.05,dt)}
 const own=o?o.c:f?f.c:b.last;
 if(k=='jaeger'){const h=Math.abs(p.hx-17.5)<1,e=this.ctrl,s=o&&this.open(o,p)<2?2.6:0;return this.go(p,p.hx+(h?(e.x>17.5?-1:1)*s:0),p.hy+(h?0:(e.y>13.5?-1:1)*s),rs*.8,dt)}
+if(blue&&k=='hochpass')return this.go(p,p.i==4?17.5:HX+Math.sin(this.t*.8+p.i*2)*3.5,p.hy,4.5,dt);
+if(blue&&std){if(k=='ecke'&&this.fz&&o==this.fz)return this.go(p,HX+Math.sin(this.t*2+p.i)*.8,p.hy,3,dt);const s=b.x<17.5?-1:1;return this.go(p,p.i==6?17.5+s*1.5:17.5-s*4,p.i==6?7:p.i==4?12:8.5,b.y<14?5.8:2,dt)}
+if(!blue&&(std||k=='hochpass')&&p.h[0]!='TW'){const M=(a,t)=>[...a].sort((x,y)=>D(x,t)-D(y,t))[0],R=this.mates('r').filter(q=>q.h[0]!='TW');if(fly&&f.c=='b'){if(M(R,fly)==p)return this.go(p,fly.x,fly.y-.5,rs*[.8,.95,1.1][this.lvl],dt)}
+if(k=='hochpass'){if(o&&o.c=='b'&&(o.held>[4,3,2.2][this.lvl]||o.y<15)&&M(R,b)==p)return this.go(p,b.x,b.y,rs*.9,dt);return this.go(p,lerp(p.hx,b.x,.3),p.hy,rs*.7,dt)}
+if(o&&o!=this.fz&&M(R,b)==p)return this.go(p,b.x,b.y-.3,rs*(k=='kopfball'&&b.y<13&&Math.abs(b.x-17.5)>7?.45:.9),dt);const m=M(this.mates('b').filter(q=>q!=o),{x:HX,y:p.hy});return this.go(p,m?lerp(HX,m.x,.6):HX,m?Math.max(2.5,lerp(p.hy,m.y-1,.6)):p.hy,rs*.75,dt)}
 if(blue&&k=='verlagern'){const e=near('r'),mid=p.i==4,s=o&&this.open(o,p)<2.4?3:0;return this.go(p,mid?cl(b.x,13,22):p.hx,mid?(b.y>14?p.hy:15)+(s?1.5:0):p.hy+(e&&e.y>p.hy?-1:1)*s,5.2,dt)}
 if(blue&&k=='passtore'){const G=this.d.gates,m=this.mates('b').filter(q=>q!=o&&q!=this.ctrl).indexOf(p),S=G.map((g,i)=>[i,Math.hypot((g[0]+g[1])/2-b.x,g[2]-b.y)]).filter(a=>a[0]!=this.last).sort((x,y)=>x[1]-y[1]),g=G[S[Math.max(0,m)%S.length][0]],cx=(g[0]+g[1])/2,sy=b.y>g[2]?-1:1,dy=Math.max(1.5,Math.abs(b.y-g[2])),dx=(cx-b.x)/dy*3.4;return this.go(p,cl(cx+cl(dx,-5,5),3,32),cl(g[2]+sy*3.4,2,26),5.6,dt)}
 if(blue&&k=='flanke'){const wide=b.x>17.5;if(p.i==(o?o.i:-1))return;const y=b.y<13?cl(b.y+3.5,8,12):b.y+1;return this.go(p,b.y<13?17.5+(wide?-1:1):cl(35-b.x,9,26),y,6,dt)}
@@ -109,13 +121,13 @@ if(k=='aufbau'||k=='konter'){const g=b.x<17.5?10:25;return this.go(p,lerp(g,b.x,
 /* ---- Regeln, Punkte ---- */
 fly(dt){const b=this.b,f=this.fl,x0=b.x,y0=b.y;this.phys(dt);if(f)f.t+=dt;const v=Math.hypot(b.vx,b.vy),k=this.prac;if(v<3&&f&&!f.shot&&!f.thr)this.fl=null;
 for(const[gx,gy,up]of this.d.g||[]){if((up?y0>=gy&&b.y<gy:y0<=gy&&b.y>gy)&&b.z<1.25){const x=lerp(x0,b.x,(gy-y0)/((b.y-y0)||1));if(Math.abs(x-gx)<1.25){b.vx*=.2;b.vy*=.25;if(k=='torwart'){if(f&&f.thr)this.end('Treffer! +1',1,.8);return}this.end(up?'Tor!':'Gegentor',up?1:0,1.2);return}}}
-if(this.d.big&&b.y<0){const a=Math.abs(b.x-17.5);if(a<2.44&&b.z<1.95){if(k=='doppel'&&this.dp!=2)this.end('Erst den Doppelpass spielen',0,1.4);else if(k=='flanke'&&!this.wing)this.end('Erst von außen zurücklegen',0,1.4);else this.end('Tor!',1,1.5)}else{this.on('post');this.end(b.z>1.95&&a<2.6?'Drüber! Weniger Kraft':'Knapp vorbei',0)}return}
+if(this.d.big&&b.y<0){const a=Math.abs(b.x-17.5);if(a<2.44&&b.z<1.95){if(k=='doppel'&&this.dp!=2)this.end('Erst den Doppelpass spielen',0,1.4);else if(k=='flanke'&&!this.wing)this.end('Erst von außen zurücklegen',0,1.4);else k=='kopfball'&&f&&f.kopf?this.end('Kopfballtor! +2',2,1.5):this.end('Tor!',1,1.5)}else{this.on('post');this.end(b.z>1.95&&a<2.6?'Drüber! Weniger Kraft':'Knapp vorbei',0)}return}
 if(k=='passtore'&&f)this.d.gates.forEach(([a,c,y],i)=>{if((y0-y)*(b.y-y)<0){const x=lerp(x0,b.x,(y-y0)/(b.y-y0));if(x>a-.1&&x<c+.1)f.gate=i}});
 if(k=='raus'&&b.y>55){const a=Math.abs(b.x-17.5);if(a<2.44&&b.z<1.95)this.end(f&&f.lob?'Überlupft! Früher abbremsen':'Gegentor',0,1.2);else this.end(this.ctrl.y<52.6?'Vorbei! Gut gestört':'Vorbei',this.ctrl.y<52.6?1:0);return}
 if(k=='stellen'&&b.y>55){this.end(Math.abs(b.x-17.5)<2.44?'Gegentor':'Vorbei! Gut gestört',Math.abs(b.x-17.5)<2.44?0:1);return}
 if(k=='torwart'&&!this.saved&&b.y>55){this.end(Math.abs(b.x-17.5)<2.5&&b.z<2?'Drin':'Vorbei',0,.8);return}
 if(k=='torwart'){const p=this.ctrl,d=D(p,b);if(f&&f.shot&&!this.saved&&b.z<2.3&&d<(p.dvg>0?1.75:1.05)&&(d<1||rnd()<.85||f.tried.has(p)==false&&f.tried.add(p)&&rnd()<.7))this.give(p);return}
-if(f&&f.lob&&f.t<.8)return;this.capture(v)}
+if(f&&f.lob&&f.t<.8)return;if(!this.air())this.capture(v)}
 rules(dt){const b=this.b,B=this.d.box,k=this.prac,o=b.own;
 if(k=='slalom'){const[a,c,y]=this.d.gates[this.nx];this.zone={x:(a+c)/2,y};this.zr=.5;if(o&&(b.py-y)*(b.y-y)<=0&&b.py!=b.y&&b.x>a&&b.x<c){this.nx=(this.nx+1)%this.d.gates.length;this.pts++;this.on('pt','Tor '+this.pts)}}
 if(k=='abschirm'&&o){if(this.l>.15)this.hold+=dt;if(this.hold>1.5){this.hold-=1.5;this.pts++;this.on('tick')}}

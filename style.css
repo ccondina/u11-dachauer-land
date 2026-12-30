@@ -165,3 +165,9 @@ body.playing header{display:none}body.playing #stage{position:fixed;inset:0;heig
 @media(max-width:480px){.list{grid-template-columns:minmax(0,1fr)}.bug b{display:none}.pad{right:10px;bottom:16px}.mini h3{font-size:19px}}
 @media(max-height:480px){.role{display:none}.pad{transform:scale(.85);transform-origin:100% 100%}#menu h2{font-size:32px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Elfmeterschießen und hoher Pass */
+.role .mk{display:flex;align-items:center;gap:6px;margin-top:5px}.role .mk>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.role .mk i{width:16px;height:16px;border-radius:50%;border:2px solid #ffffff99;flex:none}.role .mk .ok{background:#5fd07a;border-color:#fff}.role .mk .no{background:#d8322b;border-color:#fff;border-radius:3px}
+#bpass.hi::after{content:"halten: hoch";display:block;font-size:13px;font-weight:500;line-height:1.05}#bpass{padding:0 6px!important}
+@media(max-height:480px){.hud.so .role{display:block;font-size:14px;top:58px;padding:6px 11px}}
+.hud.so #bspr,.hud.so #radar,.hud.so .stam{display:none}

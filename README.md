@@ -1,6 +1,6 @@
 # U11 Dachauer Land
 
-3D-Fußballspiel und Trainer-App für die U11: Match, Duell zu zweit, Saison, 18 spielbare Übungen, Taktiktafel, Quiz und Trainingsplaner.
+3D-Fußballspiel und Trainer-App für die U11: Match, Duell zu zweit, Saison, Hallenturnier, Elfmeterschießen, 22 spielbare Übungen, Taktiktafel, Quiz und Trainingsplaner.
 
 - Läuft offline, sobald sie einmal geöffnet wurde.
 - Alle Daten (Spitznamen, Sterne, Saison) bleiben **nur auf dem jeweiligen Gerät**. Im Repository liegen keine persönlichen Daten.
@@ -11,6 +11,13 @@ Einmalig GitHub Pages einschalten: Settings, Pages, Branch `main`, Ordner `/ (ro
 
 - iPhone/iPad: in Safari öffnen, Teilen, „Zum Home-Bildschirm“
 - Android: in Chrome öffnen, Menü, „App installieren“
+
+## Hohe Bälle, Ecken, Fouls
+
+- „Pass“ tippen: flach. „Pass“ halten: hoher Ball, vom Flügel eine Flanke vors Tor
+- Fliegt der Ball, „Kopfball“ drücken
+- Angreifen von hinten kann ein Foul sein: Freistoß, im Strafraum Strafstoß. Karten gibt es nicht
+- Freistoß: „Schuss“ mit gut halber Kraft fliegt über die Mauer
 
 ## Zu zweit an einem Gerät
 
@@ -26,7 +33,7 @@ Einmalig GitHub Pages einschalten: Settings, Pages, Branch `main`, Ordner `/ (ro
 - `sterne`: 1 bis 3
 - `woche`: bei jeder neuen Aufgabe ändern, zum Beispiel das Datum
 
-Kürzel: `tore` (Dribbeltore), `rondo` (4 gegen 1 im Quadrat), `aufbau` (Spielaufbau von hinten), `eins` (1 gegen 1 auf zwei Tore), `doppel` (Doppelpass und Torschuss), `zwei1` (2 gegen 1 aufs Tor), `stellen` (Stellen und nach außen lenken), `drei` (3 gegen 3 auf vier Minitore), `torwart` (Fangen, aufstehen, anspielen), `slalom` (Slalom im Tempo), `abschirm` (Ball abschirmen), `passtore` (Pässe durch die Tore), `verlagern` (Seite wechseln), `flanke` (Flügel und Rückpass), `strafstoss` (Strafstoß-Duell), `konter` (Ball erobern und kontern), `jaeger` (Balljäger), `raus` (Torwart kommt raus)
+Kürzel: `tore` (Dribbeltore), `rondo` (4 gegen 1 im Quadrat), `aufbau` (Spielaufbau von hinten), `eins` (1 gegen 1 auf zwei Tore), `doppel` (Doppelpass und Torschuss), `zwei1` (2 gegen 1 aufs Tor), `stellen` (Stellen und nach außen lenken), `drei` (3 gegen 3 auf vier Minitore), `torwart` (Fangen, aufstehen, anspielen), `slalom` (Slalom im Tempo), `abschirm` (Ball abschirmen), `passtore` (Pässe durch die Tore), `verlagern` (Seite wechseln), `flanke` (Flügel und Rückpass), `strafstoss` (Strafstoß-Duell), `konter` (Ball erobern und kontern), `jaeger` (Balljäger), `raus` (Torwart kommt raus), `hochpass` (Hoher Pass über die Kette), `kopfball` (Flanke und Kopfball), `ecke` (Ecken: kurz oder hoch), `freistoss` (Freistoß um die Mauer)
 
 Eine Aufgabe, die auf einem Gerät unter „Training“ gesetzt wurde, geht dort vor.
 
