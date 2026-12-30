@@ -43,6 +43,8 @@ Eine Aufgabe, die auf einem Gerät unter „Training“ gesetzt wurde, geht dort
 2. `node build.js` ausführen: schreibt neue Prüfsummen in `sw.js`. Ohne diesen Schritt sehen installierte Apps die Änderung nicht. `aufgabe.json` braucht das nicht.
 3. Hochladen
 
+Die Spielfiguren stehen in `figur.js`, die Trikotfarben oben in `app.js` unter `KIT`.
+
 ## Fremde Bestandteile
 
 three.js r128 (MIT, Hinweis in der Datei), Schriften Figtree und Saira Condensed (SIL Open Font License, Texte in `schrift/`).
