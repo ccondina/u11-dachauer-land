@@ -172,3 +172,6 @@ body.playing header{display:none}body.playing #stage{position:fixed;inset:0;heig
 @media(max-height:480px){.hud.so .role{display:block;font-size:14px;top:58px;padding:6px 11px}}
 .hud.so #bspr,.hud.so #radar,.hud.so .stam{display:none}
 .sw button{font:800 24px/1 "Saira Condensed",sans-serif;padding:0;text-align:center}
+body.playing #stage{min-height:0}@media(max-height:560px){#stage{min-height:0}}
+@media(max-width:350px){#menu #mm button{padding:8px 6px 8px 10px;font-size:15px}nav{padding-left:2px;padding-right:2px}nav a{font-size:13px;letter-spacing:-.05em}nav a[href='#weg']{flex:1.25}.jh{display:none}}
+@media(max-height:480px){#radar{right:auto;left:12px}.hud.so #radar{display:none}}

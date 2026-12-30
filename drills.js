@@ -47,13 +47,13 @@ else if(!['drei','stellen','torwart','jaeger','raus'].includes(k)){this.ser=0;th
 btnPass(){if(this.stop>0)return;const o=this.b.own;if(this.prac=='torwart'){if(o==this.ctrl){const g=this.d.g[this.b.x>17.5?1:0],s=this.b;this.fire(o,g[0],g[1]-.5,24,null,0,3.4);this.fl.thr=1}return}if(this.lock==2||['jaeger','raus','strafstoss','slalom','abschirm','freistoss'].includes(this.prac))return;super.btnPass()}
 pass(p,m){if(this.prac=='flanke'&&p.c=='b')this.wing=(p.x>24.5||p.x<10.5)&&p.y<14?1:0;super.pass(p,m)}
 btnShotDown(){if(this.prac=='slalom'||this.prac=='abschirm')return;if(this.prac=='torwart'||this.prac=='raus')return this.hecht();if(this.prac=='ecke'&&this.fz&&this.b.own==this.fz&&this.fz==this.ctrl)return this.stop>0?0:this.btnLob();super.btnShotDown()}
-hecht(){const p=this.ctrl;if(p.tk>0||this.b.own==p)return;const s=this.dir&&Math.abs(this.dir.x)>.2?Math.sign(this.dir.x):Math.sign((this.fl&&this.prac=='torwart'?this.tx:this.b.x+this.b.vx*.15)-p.x)||1;p.tk=1;p.dvg=.55;p.ok=D(p,this.b)<2&&Math.hypot(p.vx,p.vy)<4.9&&!(this.b.own&&this.b.own.rd>.12);p.burst=.3;p.bx=s;p.by=0;p.ev.push('dive'+s)}
+hecht(){const p=this.ctrl;if(!p||p.tk>0||this.b.own==p)return;const s=this.dir&&Math.abs(this.dir.x)>.2?Math.sign(this.dir.x):Math.sign((this.fl&&this.prac=='torwart'?this.tx:this.b.x+this.b.vx*.15)-p.x)||1;p.tk=1;p.dvg=.55;p.ok=D(p,this.b)<2&&Math.hypot(p.vx,p.vy)<4.9&&!(this.b.own&&this.b.own.rd>.12);p.burst=.3;p.bx=s;p.by=0;p.ev.push('dive'+s)}
 shoot(p,pw=.55,dir){const G=this.d.g;if(!G||this.prac=='torwart')return super.shoot(p,pw,dir);
 const up=p.c=='b'?1:0,t=G.filter(g=>g[2]==up).sort((a,b)=>{const f=g=>Math.hypot(g[0]-p.x,g[1]-p.y)-(dir?((g[0]-p.x)*dir.x+(g[1]-p.y)*dir.y)*.8:0);return f(a)-f(b)})[0],d=Math.hypot(t[0]-p.x,t[1]-p.y),e=d*(up?.055*(1-this.sk('schuss')*.11)+pw*pw*.05:.07);this.fire(p,t[0]+(rnd()+rnd()-1)*e*1.5,t[1]-(up?.3:-.3),14+pw*9,null,0,pw>.75?2.6:0);this.fl.shot=0}
 tapPass(pt){const o=this.b.own;if(o&&o==this.ctrl){const g=(this.d.g||[]).find(g=>g[2]&&Math.hypot(g[0]-pt.x,g[1]-pt.y)<2.2);if(g&&this.prac!='torwart')return this.shoot(o,.5,{x:(g[0]-o.x)/D(o,{x:g[0],y:g[1]}),y:(g[1]-o.y)/D(o,{x:g[0],y:g[1]})})}super.tapPass(pt)}
 tick(dt){const b=this.b,k=this.prac,d=this.d;for(const p of this.P){p.px=p.x;p.py=p.y}b.px=b.x;b.py=b.y;b.pz=b.z;this.t-=dt;
 if(this.t<=0&&!this.over){this.over=1;this.t=0;this.on('done');return}
-if(this.stop>0){this.stop-=dt;for(const p of this.P)if(!p.off)this.go(p,p.x+p.vx*.2,p.y+p.vy*.2,2,dt);this.phys(dt);if(d.big&&b.y<-.9){b.y=Math.max(b.y,-1.15);b.vy*=.5;b.x=cl(b.x,15.2,19.8)}if(this.stop<=0){this.stop=0;this.reset()}return}
+if(this.stop>0){this.stop-=dt;for(const p of this.P)if(!p.off)this.go(p,p.x+p.vx*.2,p.y+p.vy*.2,2,dt);this.phys(dt);/* Ball rollt außerhalb des Übungsfelds schnell aus */if(b.x<d.box[0]-1||b.x>d.box[2]+1||b.y<d.box[1]-1||b.y>d.box[3]+1){const q=Math.exp(-7*dt);b.vx*=q;b.vy*=q}if(d.big&&b.y<-.9){b.y=Math.max(b.y,-1.15);b.vy*=.5;b.x=cl(b.x,15.2,19.8)}if(this.stop<=0){this.stop=0;this.reset()}return}
 let o=b.own;if(this.lock!=null)this.ctrl=this.mine;else if(o&&o.c=='b')this.ctrl=o;else if(!(this.fl&&this.fl.c=='b'&&this.fl.to)){this.cool-=dt;const n=this.mates('b').filter(q=>q.h[0]!='TW').sort((x,y)=>D(x,b)-D(y,b))[0];if(n&&this.cool<0&&(!this.ctrl||this.ctrl.off||this.ctrl.h[0]=='TW'||D(n,b)+1.5<D(this.ctrl,b))){this.ctrl=n;this.cool=.5}}
 this.head(dt);const me=this.ctrl;
 for(const p of this.P){if(p.off)continue;p.cd-=dt;p.safe-=dt;p.tk-=dt;p.burst-=dt;p.dvg-=dt;if(p==o)p.held+=dt;
@@ -95,6 +95,8 @@ p.think-=dt;const n=near('b'),g=this.d.g.filter(g=>!g[2]).sort((a,c)=>Math.hypot
 if(k=='raus'){const q=o||p;return this.go(p,cl(q.x+(q.x<17.5?6.5:-6.5),9,26),cl(q.y-.6,30,50),rs*1.05,dt)}
 const own=o?o.c:f?f.c:b.last;
 if(k=='jaeger'){const h=Math.abs(p.hx-17.5)<1,e=this.ctrl,s=o&&this.open(o,p)<2?2.6:0;return this.go(p,p.hx+(h?(e.x>17.5?-1:1)*s:0),p.hy+(h?0:(e.y>13.5?-1:1)*s),rs*.8,dt)}
+/* freier Ball: von jedem Team geht der Nächste hin */
+if((std||k=='hochpass')&&!o&&!f&&b.z<1&&this.mates(p.c).filter(q=>q.h[0]!='TW'&&q!=this.ctrl).sort((x,y)=>D(x,b)-D(y,b))[0]==p)return this.go(p,b.x,b.y,rs*.9,dt);
 if(blue&&k=='hochpass')return this.go(p,p.i==4?17.5:HX+Math.sin(this.t*.8+p.i*2)*3.5,p.hy,4.5,dt);
 if(blue&&std){if(k=='ecke'&&this.fz&&o==this.fz)return this.go(p,HX+Math.sin(this.t*2+p.i)*.8,p.hy,3,dt);const s=b.x<17.5?-1:1;return this.go(p,p.i==6?17.5+s*1.5:17.5-s*4,p.i==6?7:p.i==4?12:8.5,b.y<14?5.8:2,dt)}
 if(!blue&&(std||k=='hochpass')&&p.h[0]!='TW'){const M=(a,t)=>[...a].sort((x,y)=>D(x,t)-D(y,t))[0],R=this.mates('r').filter(q=>q.h[0]!='TW');if(fly&&f.c=='b'){if(M(R,fly)==p)return this.go(p,fly.x,fly.y-.5,rs*[.8,.95,1.1][this.lvl],dt)}
