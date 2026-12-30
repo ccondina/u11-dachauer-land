@@ -72,6 +72,12 @@ p.kickT-=dt;p.diveT-=dt;p.lunge-=dt;p.cheer-=dt}
 /* Kamera weich nachführen */
 look(x,y,dt,o){const X=x-this.w/2,Z=y-this.h/2,c=this.c=this.c||{x:X,z:Z,h:o.h,b:o.b,f:o.f};const k=o.k||3.2;c.x=damp(c.x,X,k,dt);c.z=damp(c.z,Z,k,dt);c.h=damp(c.h,o.h,2,dt);c.b=damp(c.b,o.b,2,dt);c.f=damp(c.f,o.f,2,dt);const sx=o.sx??.8;this.cam.position.set(c.x*sx+(o.ox||0),c.h,c.z+c.b);this.cam.lookAt(c.x*(o.lx??.9),.6,c.z-(o.ahead??3));if(Math.abs(this.cam.fov-c.f)>.02){this.cam.fov=c.f;this.cam.updateProjectionMatrix()}
 this.sun.target.position.set(c.x*.6,0,c.z-3);this.sun.position.set(c.x*.6-17,30,c.z+9)}
+/* Zu zweit. flat: senkrecht von oben, das Gerät liegt zwischen beiden, quer liegt Blau links. Sonst Blick von der Seitenlinie, Blau greift nach rechts an */
+duo(x,y,dt,flat,zoom){const c=this.d=this.d||{x:0,z:0,k:1},X=x-this.w/2,Z=y-this.h/2,cam=this.cam,a=this.asp,land=a>1,T=Math.tan(18*Math.PI/180);this.c=null;c.k=damp(c.k,zoom||1,2.5,dt);if(cam.fov!=36){cam.fov=36;cam.updateProjectionMatrix()}this.s.fog.far=600;
+if(flat){/* 116 px je Ende bleiben frei für die Knöpfe */const px=land?this.box.clientWidth:this.box.clientHeight,long=Math.max(55/Math.max(.62,1-232/px),39/(land?1/a:a)),short=land?long/a:long*a,H=long/2/(land?T*a:T),r=Math.max(0,(38-short)/2);c.x=damp(c.x,cl(X,-r,r),3,dt);cam.up.set(land?-1:0,0,land?0:-1);cam.position.set(c.x,H,0);cam.lookAt(c.x,0,0)}
+else{const wd=46*c.k,d=wd/2/(T*a),r=Math.max(0,(62-wd)/2);c.z=damp(c.z,cl(Z,-r,r),3,dt);c.x=damp(c.x,X*.3-1,3,dt);cam.up.set(0,1,0);cam.position.set(c.x+d*.74,d*.67,c.z);cam.lookAt(c.x,0,c.z)}
+this.sun.target.position.set(0,0,flat?0:c.z);this.sun.position.set(-17,30,(flat?0:c.z)+12)}
+solo(){this.cam.up.set(0,1,0);this.s.fog.far=190;this.c=this.d=null}
 draw(dt){this.r.render(this.s,this.cam);/* Leistung überwachen und bei Bedarf Qualität senken */if(dt>0&&dt<.2){this.avg=lerp(this.avg||.016,dt,.03);this.n=(this.n||0)+1;if(!this.fix&&this.n>90&&this.avg>.026&&(this.low||0)<4){this.gfx((this.low||0)+1);this.onlow&&this.onlow(this.low)}}}
 /* Grafikstufe 0 voll bis 4 sparsam: Auflösung, Schatten, Zuschauer */
 gfx(l){this.low=l;this.n=0;this.avg=.016;this.r.setPixelRatio(l>3?.7:l>2?.85:l>0?Math.min(this.pr,1.25):this.pr);const sh=l<2;if(this.sun.castShadow!=sh)this.sun.castShadow=sh;if(this.crowd)this.crowd.forEach(m=>m.visible=l<3);this.size()}

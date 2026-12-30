@@ -1,6 +1,6 @@
 # U11 Dachauer Land
 
-3D-Fußballspiel und Trainer-App für die U11: Match, Saison, 18 spielbare Übungen, Taktiktafel, Quiz und Trainingsplaner.
+3D-Fußballspiel und Trainer-App für die U11: Match, Duell zu zweit, Saison, 18 spielbare Übungen, Taktiktafel, Quiz und Trainingsplaner.
 
 - Läuft offline, sobald sie einmal geöffnet wurde.
 - Alle Daten (Spitznamen, Sterne, Saison) bleiben **nur auf dem jeweiligen Gerät**. Im Repository liegen keine persönlichen Daten.
@@ -11,6 +11,12 @@ Einmalig GitHub Pages einschalten: Settings, Pages, Branch `main`, Ordner `/ (ro
 
 - iPhone/iPad: in Safari öffnen, Teilen, „Zum Home-Bildschirm“
 - Android: in Chrome öffnen, Menü, „App installieren“
+
+## Zu zweit an einem Gerät
+
+- Handy oder Tablet: flach zwischen euch legen, jeder hat an seinem Ende Joystick und Knöpfe
+- Tastatur: Spieler 1 mit W A S D und F G H, Spieler 2 mit Pfeilen und J K L (jeweils Pass, Schuss, Sprint)
+- Zwei Controller: Knopf A oder Kreuz passt, B, X, Kreis oder Quadrat schießt, R1 oder R2 sprintet
 
 ## Aufgabe der Woche für alle
 

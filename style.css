@@ -124,6 +124,20 @@ body.playing header{display:none}body.playing #stage{position:fixed;inset:0;heig
 #bshot svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}#pow{fill:none;stroke:var(--sun);stroke-width:8;stroke-dasharray:0 100}
 #bpass{padding:0 14px!important;right:118px;bottom:6px;width:88px;height:88px;background:#fff;color:var(--ink);font-size:16px}
 #bspr{right:18px;bottom:120px;width:74px;height:74px;background:#06251bdd;font-size:15px}#bspr.on{background:var(--sun);color:var(--ink)}
+/* Zu zweit: je ein Bedienfeld an den kurzen Enden, das Gerät liegt dazwischen */
+.hud.two2 .role,.hud.two2 #radar,.hud.two2 .stam,.hud.two2 .joy,.hud.two2 .jh,.hud.two2 .pad{display:none}.hud.flat{display:none}.hud.two2 .bug b{display:block}
+.duo{position:absolute;inset:0;pointer-events:none;color:#fff}.duo button{pointer-events:auto;touch-action:none}.duo.tv .dp,.duo.tv .dj,.duo.tv #dpz{display:none}
+.dp{position:absolute;left:0;bottom:0;width:100%;height:190px}.d1{bottom:auto;top:0;transform:rotate(180deg)}
+.dp button{position:absolute;border-radius:50%;padding:0;font-weight:800;line-height:1.05;box-shadow:0 4px 14px #06251b66}
+.dsh{right:14px;bottom:calc(14px + var(--sb));width:98px;height:98px;background:#d8322b;color:#fff;font-size:17px}.dsh span{position:relative}.dsh svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.dsh circle{fill:none;stroke:var(--sun);stroke-width:8;stroke-dasharray:0 100}
+.dps{right:120px;bottom:calc(14px + var(--sb));width:80px;height:80px;background:#fff;font-size:15px}
+.d1 .dsh,.d1 .dps{bottom:calc(14px + env(safe-area-inset-top,0px))}
+.ds{position:absolute;left:14px;bottom:calc(14px + var(--sb));background:var(--deep);border-radius:12px;padding:7px 12px;border-left:6px solid var(--sun);font-variant-numeric:tabular-nums}.ds b{font:800 26px/1 "Saira Condensed",sans-serif;margin-right:9px}.ds span{font-size:14px;font-weight:600}
+.d1 .ds{border-color:#5fe3ff;bottom:calc(14px + env(safe-area-inset-top,0px))}
+.dm{position:absolute;left:14px;right:14px;bottom:190px;text-align:center;font:800 26px/1.05 "Saira Condensed",sans-serif;text-shadow:0 2px 12px #06251b,0 1px 2px #06251b;opacity:0;transition:opacity .25s}.dm.on{opacity:1}.dm.big{font-size:64px;color:var(--sun)}
+.dj{transition:none}#dpz{position:absolute;right:0;top:50%;margin-top:-22px;width:44px;padding:0;background:#06251bcc;color:#fff;border-radius:12px 0 0 12px;display:grid;place-items:center}#dpz svg{width:24px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}.duo .joy{background:#06251b33;border-color:#ffffff80}.duo .joy i{opacity:.8}
+@media(orientation:landscape){.dp{width:100dvh;top:0;bottom:auto;transform-origin:0 0}.d0{transform:translate(190px,0) rotate(90deg)}.d1{left:100%;transform:translate(-190px,100dvh) rotate(-90deg)}#dpz{right:50%;top:0;margin:0 -22px 0 0;border-radius:0 0 12px 12px}}
+#menu .tiles [data-k=opt]{grid-column:1/-1}#menu .dk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#menu .dk div{background:#ffffff1f;border-radius:12px;padding:10px 12px;font-size:15px;border-left:6px solid var(--sun)}#menu .dk div+div{border-color:#5fe3ff}#menu .dk b{display:block;font-size:17px}#menu .dt{width:100%;border-collapse:collapse}#menu .dt td{padding:7px 4px;border-bottom:1px solid #ffffff33;text-align:center;font-weight:800;font-size:19px}#menu .dt td:nth-child(2){font-weight:400;font-size:15px}
 @media(hover:hover) and (pointer:fine){.jh{display:none}}
 #toast{position:absolute;inset:26% 0 auto;text-align:center;pointer-events:none;padding:0 20px;color:#fff;font:800 clamp(26px,5vw,44px)/1.05 "Saira Condensed",sans-serif;text-shadow:0 2px 12px #06251bcc,0 1px 2px #06251b;transition:opacity .25s;opacity:0}
 #toast.on{opacity:1}#toast.big{font-size:clamp(54px,12vw,120px);color:var(--sun)}
